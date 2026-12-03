@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "To cite the paper and its coordinate verification, use the following metadata."
+type: software
+title: "Two triangles at dissection distance seven"
+authors:
+  - family-names: Saito
+    given-names: Yusuke
+date-released: 2026-12-03
+repository-code: "https://github.com/retortpasta/seven-piece-triangle-dissection"
+license:
+  - MIT
+  - CC-BY-4.0

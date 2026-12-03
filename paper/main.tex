@@ -1,0 +1,201 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,top=23mm,bottom=22mm,left=25mm,right=25mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,tikz,xcolor}
+\usepackage[pdfauthor={Yusuke Saito},pdftitle={Two triangles at dissection distance seven},colorlinks=true,linkcolor=teal!65!black,urlcolor=teal!65!black,citecolor=teal!65!black]{hyperref}
+\definecolor{ink}{HTML}{183548}
+\definecolor{bluefill}{HTML}{CFEAF1}
+\definecolor{goldfill}{HTML}{F4CF87}
+\definecolor{teal}{HTML}{177E80}
+\definecolor{slate}{HTML}{536775}
+\newcommand{\area}{\operatorname{area}}
+\newcommand{\diam}{\operatorname{diam}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{7pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{7pt plus 1pt minus 1pt}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Two triangles at dissection distance seven\par}
+\vspace{7pt}
+{\large Yusuke Saito\par}
+\vspace{4pt}
+{3 December 2026\par}
+\end{center}
+
+\begin{abstract}
+We give two equal-area triangles that can be cut and reassembled into each other using exactly seven polygonal pieces. Six straight cuts give an explicit upper bound. For the lower bound, a narrow band at the thickest part of the source forces six hypothetical pieces to pass through prescribed parts of the target. Three intervening regions then require more area than the two ends of the source can supply. The lower bound allows arbitrary Euclidean isometries, including reflections.
+\end{abstract}
+
+\section{The two triangles}
+A dissection of polygons $S$ and $T$ consists of two finite polygonal partitions with pairwise congruent corresponding pieces. Boundaries may coincide and interiors are disjoint. Write $d(S,T)$ for the smallest number of pieces. Nandakumar R. asked for equal-area triangles realizing a prescribed minimum~\cite{mo}. The six-piece case was considered in an earlier note~\cite{six}.
+
+\textbf{Theorem.} Let $h=10^{-6}$ and take
+\[
+ S=\operatorname{conv}\{(0,0),(1,0),(1/2,h)\},\qquad
+ T=\operatorname{conv}\{(0,0),(4,0),(31/8,-h/4)\}.
+\]
+Then $d(S,T)=7$.
+
+Both areas are $h/2$. The source reaches its maximum thickness halfway across its base. The target has four times the base length and reaches its maximum thickness near its right end. These particular peak locations enter the proof that six pieces cannot suffice.
+
+\begin{center}
+\includegraphics[width=\linewidth]{../figures/dissection.png}
+\end{center}
+{\small\textbf{Figure 1.} The two assemblies, with the seven pieces numbered to match. The vertical dimensions are exaggerated to make the cuts visible. The dissection preserves distances in the physical $(x,y)$ plane.}
+
+\newpage
+\section{A construction with seven pieces}
+First work in auxiliary coordinates $z=(u,v)$ with the right triangles
+\[
+ S_0=\{u,v\ge0,\ u+v\le1\},\qquad
+ T_0=\{u,v\ge0,\ u+16v\le4\}.
+\]
+Cut $S_0$ at the three heights $v=1/4,1/2,3/4$. Split each of the lower three layers by the segment in the table. In each split layer the odd-numbered piece lies below the segment and the even-numbered piece above it.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Layer & Segment endpoints & Pieces \\
+\midrule
+$0\le v\le1/4$ & $(0,1/16),\ (1,0)$ & $1,2$ \\
+$1/4\le v\le1/2$ & $(0,3/8),\ (2/3,1/3)$ & $3,4$ \\
+$1/2\le v\le3/4$ & $(0,11/16),\ (1/3,2/3)$ & $5,6$ \\
+$3/4\le v\le1$ & entire layer & $7$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Number the layers $j=0,1,2,3$ from the base. The odd piece $2j+1$ moves by the translation
+\[
+ z\longmapsto z+(3-j,-j/4).
+\]
+For $j=0,1,2$, the even piece $2j+2$ moves by the half-turn
+\[
+ z\longmapsto -z+(j+1,(j+1)/4).
+\]
+
+\textbf{Why the images tile.} Partition $T_0$ into vertical slabs $k\le u\le k+1$ with $k=0,1,2,3$. In slab $k<3$, piece $7-2k$ occupies the part with $u+v\le(5k+1)/4$ and piece $2k+2$ occupies the part with $u+v\ge(5k+1)/4$. Piece 1 fills the fourth slab. To check the formulas, the oblique source cut in layer $j$ has equation $u+16v=5j+1$ and maps in either motion to $u+16v=4$. The side $u=0$ maps to a slab boundary, and the source hypotenuse $u+v=1$ maps to the indicated separator. The horizontal layer boundaries map to $v=0$ or $v=1/4$. These half-plane descriptions verify coverage and disjoint interiors.
+
+\begin{center}
+\begin{tikzpicture}[x=2.55cm,y=5.8cm,font=\small]
+\fill[bluefill] (0,0)--(4,0)--(0,.25)--cycle;
+\begin{scope}
+\clip (0,0)--(4,0)--(0,.25)--cycle;
+\foreach \k/\c in {0/.25,1/1.5,2/2.75}{
+ \fill[goldfill] (\k,0)--(\c,0)--(\k,{\c-\k})--cycle;
+ \draw[ink] (\k,{\c-\k})--(\c,0);
+}
+\foreach \k in {1,2,3}{\draw[ink] (\k,0)--(\k,.25);}
+\end{scope}
+\draw[ink] (0,0)--(4,0)--(0,.25)--cycle;
+\foreach \k in {0,1,2,3,4}{\node[ink,below] at (\k,0){$\k$};}
+\end{tikzpicture}
+\end{center}
+{\small\textbf{Figure 2.} The four slabs of $T_0$. In each of the first three slabs, the short diagonal is the image of the source hypotenuse. The vertical scale is enlarged.}
+
+\textbf{Passage to the physical triangles.} Apply
+\[
+ A(u,v)=(u+v/2,hv)
+\]
+to both partitions, and then apply $J(x,y)=(4-x,-y)$ to the target partition. This gives $S=A(S_0)$ and $T=J(A(T_0))$. For each motion $m(z)=\epsilon z+t$ above, with $\epsilon=\pm1$, its conjugate is $AmA^{-1}(p)=\epsilon p+At$. Composing with $J$ gives another isometry. The six source segments therefore give seven congruent pairs in physical coordinates.
+
+\newpage
+\section{Where six pieces must carry a central band}
+Suppose a dissection uses at most six pieces. Subdividing matched pairs if needed gives exactly six. Write $P_i$ for the source pieces and $Q_i=g_i(P_i)$ for their images. Order them by the leftmost horizontal coordinate of $Q_i$. The source has diameter 1, since its base is a longest edge. Every target piece has horizontal span at most 1. Their projections cover $[0,4]$, so the $i$th leftmost coordinate is at most $i-1$ for $i=1,2,3,4$. Indeed, there must be no gap after the first $i-1$ projections, whose successive rightmost coordinates can advance by at most one each time.
+
+Define $F$ by writing the target thickness at abscissa $x$ as $(2h/31)F(x)$. The two sloping edges give
+\[
+ F(x)=\min\{x,31(4-x)\},\qquad 0\le x\le4,\qquad \max F=31/8.
+\]
+Take the narrow band $B=S\cap\{|x-1/2|\le0.0005\}$. The source thickness is $h(1-2|x-1/2|)$. Hence $\area(B)=0.0009995h$ and
+\[
+ \diam(B)\le\sqrt{0.001^2+h^2}<0.001000001 .
+\]
+\begin{center}
+\begin{tikzpicture}[x=7cm,y=1.18cm,font=\small]
+\fill[bluefill] (0,0)--(.5,1)--(1,0)--cycle;
+\fill[goldfill] (0,0)--(.2,.4)--(.2,0)--cycle;
+\fill[goldfill] (.8,0)--(.8,.4)--(1,0)--cycle;
+\draw[slate] (.2,0)--(.2,.4) (.8,0)--(.8,.4);
+\draw[teal,line width=1.2pt] (.5,0)--(.5,1);
+\draw[ink] (0,0)--(.5,1)--(1,0)--cycle;
+\node[ink,above] at (.5,1){$B$};
+\foreach \t in {0,0.2,0.5,0.8,1}{\node[ink,below] at (\t,0){$\t$};}
+\end{tikzpicture}
+\end{center}
+{\small\textbf{Figure 3.} The central band $B$ is shown as a vertical line at this scale. The shaded ends are the two regions used to fill the gaps in Section~4.}
+
+For a nonempty portion $g_i(P_i\cap B)$ choose an \emph{anchor} there at which $F$ is greatest. Write $a_i$ for its horizontal coordinate and $M_i=F(a_i)$. Initially give an empty portion $M_i=0$. Integrating the vertical sections of each portion gives
+\[
+ \sum_{i=1}^6 M_i\ \ge\ \frac{31}{2}\,
+ \frac{0.0009995}{0.001000001}\ >\ \frac{31}{2}\,0.9994 .
+\]
+Every point in $B$ is within $\sqrt{0.5005^2+h^2}<0.501$ of every point in $S$. Thus for $1\le i\le4$, even the leftmost point of $Q_i$ is within $0.501$ of its anchor when the anchor exists. Set $u_i=i-0.499$. Then $a_i\le u_i<31/8$ and $M_i=a_i$ for nonempty portions among these first four. In all cases $M_i\le u_i$ there. For the last two, $M_i\le31/8$. Consequently the nonnegative deficits below satisfy
+\[
+ \sum_{i=1}^4(u_i-M_i)+\sum_{i=5}^6(31/8-M_i)
+ <8.004+7.75-15.5(0.9994)=0.2633<0.264.
+\]
+An empty portion would contribute at least $0.501$ to this sum. All six anchors therefore exist. With $\delta_i=u_i-a_i$ we have obtained
+\[
+ 0\le\delta_i<0.264\quad(1\le i\le4),\qquad
+ a_5,a_6>31/8-0.264=3.611 ,
+\]
+where the last inequality uses $F(x)\le x$. In particular, the first four anchors occur in increasing order and each adjacent pair is separated by more than $0.736$.
+
+\newpage
+\section{Three gaps force a contradiction}
+The wider central region $C=S\cap\{|x-1/2|\le0.3\}$ leaves two triangular end regions. Each has base $0.2$ and height $0.4h$, so together they have area $0.08h$. For any $p\in C$ and $q\in B$,
+\[
+ |p-q|\le\sqrt{0.3005^2+h^2}<r,\qquad r=0.301.
+\]
+Each point of $C$ must therefore land within horizontal distance $r$ of the anchor belonging to its piece. Consider the three horizontal intervals
+\[
+ G_i=(a_i+r,a_{i+1}-r),\qquad i=1,2,3 .
+\]
+They are disjoint and nonempty. They are outside the radius-$r$ neighborhoods of the first four anchors by their ordering, and their right endpoints are at most $u_4-r=3.2$. The last two anchors are both beyond $3.611$, so they also lie more than $r$ from every gap. Only the two end regions of $S$ can supply the target area above these intervals.
+
+\begin{center}
+\begin{tikzpicture}[x=2.87cm,y=1.25cm,font=\small]
+\foreach \a/\i in {.481/1,1.481/2,2.481/3,3.481/4,3.72/5,3.86/6}{
+ \pgfmathsetmacro{\lo}{max(0,\a-.301)}
+ \pgfmathsetmacro{\hi}{min(4,\a+.301)}
+ \fill[bluefill] (\lo,.0) rectangle (\hi,.26);
+
+}
+\foreach \a/\b/\i in {.782/1.180/1,1.782/2.180/2,2.782/3.180/3}{
+ \fill[goldfill] (\a,0) rectangle (\b,.26);
+ \node[ink,above] at ({(\a+\b)/2},.27) {$G_{\i}$};
+}
+\foreach \a in {.481,1.481,2.481,3.481,3.72,3.86}{\fill[ink] (\a,.13) circle[radius=1.6pt];}
+\draw[ink] (0,0)--(4,0);
+\foreach \x in {0,1,2,3,4}{\draw[ink] (\x,0)--(\x,-.06);\node[ink,below] at (\x,-.06){$\x$};}
+\end{tikzpicture}
+\end{center}
+{\small\textbf{Figure 4.} Schematic horizontal positions of the six anchors (dots) and their radius-$r$ neighborhoods. Each highlighted gap must be filled entirely from the two ends of the source. The inequalities allow the anchors to vary.}
+
+The length and midpoint $m_i$ of each gap satisfy
+\[
+ |G_i|=0.398+\delta_i-\delta_{i+1},\qquad
+ m_i=i+0.001-\tfrac12(\delta_i+\delta_{i+1})\ge w_i:=i-0.264 .
+\]
+Throughout the three gaps $F(x)=x$, so its integral on $G_i$ is exactly $m_i|G_i|$. Summation gives the following lower bound for their combined target area divided by $h$.
+\[
+ \begin{aligned}
+ \frac2{31}\sum_{i=1}^3m_i|G_i|
+ &\ge\frac2{31}\left(0.398\sum_{i=1}^3 w_i+
+              \sum_{i=1}^3 w_i(\delta_i-\delta_{i+1})\right)\\
+ &\ge\frac2{31}\big(0.398\cdot5.208-2.736\cdot0.264\big)
+ =\frac{16881}{193750}>\frac2{25}=0.08 .
+ \end{aligned}
+\]
+The second inequality follows by expanding the weighted sum. Its only negative term is $-w_3\delta_4$. The two source ends cannot fill these gaps. This rules out six pieces and proves the theorem.\hfill$\square$
+
+{\small
+\begin{thebibliography}{9}\setlength{\itemsep}{0pt}
+\bibitem{mo} Nandakumar R., \emph{On dissecting a triangle into another triangle}, MathOverflow, 19 January 2020. \href{https://mathoverflow.net/questions/350735/on-dissecting-a-triangle-into-another-triangle}{Question and discussion}.
+\bibitem{six} Y. Saito, \emph{Two triangles at dissection distance six}, research note, 2026. \href{https://github.com/retortpasta/six-piece-triangle-dissection}{Manuscript and verification}.
+\end{thebibliography}}
+\end{document}
